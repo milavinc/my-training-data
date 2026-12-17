@@ -16,7 +16,7 @@
   },
   "metadata": {
     "athlete_id": "REDACTED",
-    "last_updated": "2026-12-17T03:18:45.969474",
+    "last_updated": "2026-12-17T10:24:25.484517",
     "data_range_days": 7,
     "extended_range_days": 28,
     "version": "3.83"
@@ -58,9 +58,9 @@
         "delta_bpm": 3.9
       },
       "sleep": {
-        "status": "unavailable",
-        "hours": null,
-        "quality": null
+        "status": "red",
+        "hours": 3.05,
+        "quality": 4
       },
       "acwr": {
         "status": "amber",
@@ -78,8 +78,8 @@
     "signal_summary": {
       "green": 1,
       "amber": 2,
-      "red": 0,
-      "unavailable": 3
+      "red": 1,
+      "unavailable": 2
     },
     "phase_context": {
       "phase": "Recovery",
@@ -90,6 +90,7 @@
     "race_week_defers": false,
     "modification": {
       "triggers": [
+        "sleep",
         "rhr",
         "acwr"
       ],
@@ -99,7 +100,7 @@
         "cap_zone": "Z2"
       }
     },
-    "reason": "P2 signal count. 2 amber (rhr, acwr) >= threshold 2.",
+    "reason": "P2 signal count. 1 red (sleep), 2 amber (rhr, acwr).",
     "alarm_refs": []
   },
   "history": {
@@ -168,9 +169,9 @@
       "weight_kg": 71.0,
       "resting_hr": 50,
       "hrv": null,
-      "sleep_quality": null,
-      "sleep_hours": null,
-      "sleep_formatted": null
+      "sleep_quality": 4,
+      "sleep_hours": 3.05,
+      "sleep_formatted": "3h3m"
     }
   },
   "derived_metrics": {
@@ -355,7 +356,7 @@
     "p_max": 1144,
     "power_model_source": "wellness.sportInfo",
     "vo2max": null,
-    "calculation_timestamp": "2026-12-17T03:18:45.968824",
+    "calculation_timestamp": "2026-12-17T10:24:25.483537",
     "data_quality": {
       "hrv_data_points": 6,
       "rhr_data_points": 7,
@@ -563,10 +564,10 @@
       "resting_hr": 50,
       "hrv_rmssd": null,
       "hrv_sdnn": null,
-      "sleep_hours": null,
-      "sleep_formatted": null,
-      "sleep_quality": null,
-      "sleep_score": null,
+      "sleep_hours": 3.05,
+      "sleep_formatted": "3h3m",
+      "sleep_quality": 4,
+      "sleep_score": 23.0,
       "mental_energy": null,
       "fatigue": null,
       "soreness": null,
