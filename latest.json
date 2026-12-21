@@ -16,7 +16,7 @@
   },
   "metadata": {
     "athlete_id": "REDACTED",
-    "last_updated": "2026-12-21T07:56:04.950936",
+    "last_updated": "2026-12-21T17:48:20.730234",
     "data_range_days": 7,
     "extended_range_days": 28,
     "version": "3.83"
@@ -305,11 +305,11 @@
           "weeks_available": 4
         },
         "stream_2": {
-          "planned_tss_delta": null,
+          "planned_tss_delta": 0.13,
           "hard_sessions_planned": 0,
           "race_proximity": null,
           "next_week_load": null,
-          "plan_coverage_current_week": 0.0,
+          "plan_coverage_current_week": 0.2,
           "plan_coverage_next_week": 0.0
         },
         "data_quality": "good",
@@ -345,7 +345,7 @@
     "p_max": 1140,
     "power_model_source": "wellness.sportInfo",
     "vo2max": null,
-    "calculation_timestamp": "2026-12-21T07:56:04.950216",
+    "calculation_timestamp": "2026-12-21T17:48:20.729260",
     "data_quality": {
       "hrv_data_points": 7,
       "rhr_data_points": 7,
@@ -609,14 +609,26 @@
       "vo2max": null
     }
   ],
-  "planned_workouts": [],
+  "planned_workouts": [
+    {
+      "id": 171803855,
+      "date": "2026-12-23",
+      "name": "Rustige duurloop \u00b7 R-BASE-HEUVEL30 \u2192 tot kine: rustig 10 km + 6\u00d720\u2033 vlakke strides (aanpassing coach)",
+      "type": "WORKOUT",
+      "planned_tss": 44,
+      "duration_hours": 0.75,
+      "duration_formatted": "45m",
+      "workout_summary": null,
+      "description": "- 45m 72-82% Pace\n\nFunctie: Aerobe basis, loopeconomie, spiertonus omlaag\nKern: 1 \u00d7 45\u201375\u2032 (8\u201315 km)\nLactaat: < LT1\nMeten: \u2013\nTerugschakelen: HR-drift > 5 % of HR boven 145 bij normaal tempo \u2192 korter/trager\nDoel: strides soepel, ~3:00/km-gevoel, volledige jogrust \u00b7 HR 128\u2013145 tussendoor\nNotitie: Lopen alleen na akkoord kine; anders fiets op dezelfde duur. Functie: power/loopspeed in de basis\nBlokken (tempo, HR, vermogen):\n\u2022 45\u201375\u2032 Rustig (Z-RUST) \u00b7 4:15\u20134:45/km \u00b7 HR 128\u2013145\nGepland vanuit de Coach-app (L-RUSTIG)."
+    }
+  ],
   "workout_summary_stats": {
-    "attempted": 0,
+    "attempted": 1,
     "success": 0,
     "patternA": 0,
     "patternB": 0,
     "bail_no_workout_doc": 0,
-    "bail_no_match": 0
+    "bail_no_match": 1
   },
   "weekly_summary": {
     "total_training_hours": 3.01,
