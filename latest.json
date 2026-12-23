@@ -16,7 +16,7 @@
   },
   "metadata": {
     "athlete_id": "REDACTED",
-    "last_updated": "2026-12-23T07:00:46.993712",
+    "last_updated": "2026-12-23T14:55:52.351610",
     "data_range_days": 7,
     "extended_range_days": 28,
     "version": "3.83"
@@ -37,29 +37,29 @@
     "priority": 3,
     "signals": {
       "hrv": {
-        "status": "unavailable",
-        "value": null,
-        "baseline_7d": 56.2,
-        "delta_pct": null
+        "status": "green",
+        "value": 65.0,
+        "baseline_7d": 57.4,
+        "delta_pct": 13.2
       },
       "rhr": {
         "status": "green",
-        "value": 48,
-        "baseline_7d": 46.4,
-        "delta_bpm": 1.6
+        "value": 45,
+        "baseline_7d": 46,
+        "delta_bpm": -1
       },
       "sleep": {
-        "status": "unavailable",
-        "hours": null,
-        "quality": null
+        "status": "green",
+        "hours": 8.72,
+        "quality": 2
       },
       "acwr": {
         "status": "green",
         "value": 0.81
       },
       "ri": {
-        "status": "unavailable",
-        "value": null
+        "status": "green",
+        "value": 1.16
       },
       "tsb": {
         "status": "green",
@@ -67,10 +67,10 @@
       }
     },
     "signal_summary": {
-      "green": 3,
+      "green": 6,
       "amber": 0,
       "red": 0,
-      "unavailable": 3
+      "unavailable": 0
     },
     "phase_context": {
       "phase": "Recovery",
@@ -80,7 +80,7 @@
     },
     "race_week_defers": false,
     "modification": null,
-    "reason": "P3 green light. 3 green, 0 amber (threshold 2), 0 red.",
+    "reason": "P3 green light. 6 green, 0 amber (threshold 2), 0 red.",
     "alarm_refs": []
   },
   "history": {
@@ -165,21 +165,21 @@
     },
     "current_metrics": {
       "weight_kg": 71.0,
-      "resting_hr": 48,
-      "hrv": null,
-      "sleep_quality": null,
-      "sleep_hours": null,
-      "sleep_formatted": null
+      "resting_hr": 45,
+      "hrv": 65.0,
+      "sleep_quality": 2,
+      "sleep_hours": 8.72,
+      "sleep_formatted": "8h43m"
     }
   },
   "derived_metrics": {
-    "recovery_index": null,
-    "hrv_baseline_7d": 56.2,
-    "rhr_baseline_7d": 46.4,
-    "hrv_baseline_28d": 66.9,
-    "rhr_baseline_28d": 44.0,
-    "latest_hrv": null,
-    "latest_rhr": 48,
+    "recovery_index": 1.16,
+    "hrv_baseline_7d": 57.4,
+    "rhr_baseline_7d": 46,
+    "hrv_baseline_28d": 66.8,
+    "rhr_baseline_28d": 43.9,
+    "latest_hrv": 65.0,
+    "latest_rhr": 45,
     "acwr": 0.81,
     "acwr_interpretation": "optimal",
     "monotony": 0.73,
@@ -191,7 +191,7 @@
     "multi_sport_detected": true,
     "strain": 160.0,
     "stress_tolerance": 2.2,
-    "load_recovery_ratio": null,
+    "load_recovery_ratio": 1.9,
     "tss_7d_total": 219.0,
     "tss_28d_total": 1078.0,
     "zone_distribution_7d": {
@@ -359,13 +359,13 @@
     "p_max": 1137,
     "power_model_source": "wellness.sportInfo",
     "vo2max": null,
-    "calculation_timestamp": "2026-12-23T07:00:46.993023",
+    "calculation_timestamp": "2026-12-23T14:55:52.351069",
     "data_quality": {
-      "hrv_data_points": 6,
+      "hrv_data_points": 7,
       "rhr_data_points": 7,
       "activities_7d": 5,
       "activities_28d": 25,
-      "planned_workouts_7d": 5,
+      "planned_workouts_7d": 6,
       "ftp_history_days": {
         "indoor": 0,
         "outdoor": 284
@@ -699,13 +699,13 @@
     {
       "date": "2026-12-23",
       "weight_kg": null,
-      "resting_hr": 48,
-      "hrv_rmssd": null,
+      "resting_hr": 45,
+      "hrv_rmssd": 65.0,
       "hrv_sdnn": null,
-      "sleep_hours": null,
-      "sleep_formatted": null,
-      "sleep_quality": null,
-      "sleep_score": null,
+      "sleep_hours": 8.72,
+      "sleep_formatted": "8h43m",
+      "sleep_quality": 2,
+      "sleep_score": 84.0,
       "mental_energy": null,
       "fatigue": null,
       "soreness": null,
@@ -724,6 +724,17 @@
       "duration_formatted": "47m45s",
       "workout_summary": "16m56s @136bpm | 8\u00d730s / 1m30s rec | 14m49s @136bpm",
       "description": "- Inlopen 4km 74-83% LTHR\n\nHeuvelreps 8x\n- Heuvelop 30s\n- Terugjoggen 1m30s\n\n- Uitlopen 3.5km 74-83% LTHR\n\nHeuvelsprints 8\u00d730\u2033 (6\u20138 %) in rustige 10 kilometer\n\nRoche \u00b7 Long-Term Base Building Plan \u00b7 R-BASE-HEUVEL30 \u00b7 sturing: Effort (Roche/SWAP)\n\nWaarom: Korte, krachtige heuvelreps rekruteren snelle vezels: power en loopeconomie in de basisfase, zonder veel vermoeidheid. De helling beperkt overstriding en belast kuit en achilles gecontroleerd.\n\nDoel: heuvels hard maar ontspannen \u00b7 rest HR 128\u2013145\n\nStappen:\nStap 1: Inlopen \u00b7 4 kilometer \u2014 Rustig \u00b7 4:15\u20134:45/km \u00b7 HR 128\u2013145 \u00b7 naar de heuvel\nStap 2: 8\u00d7 Heuvelreps:\n   \u25aa Heuvelop \u00b7 30\u2033 \u2014 Helling 6\u20138 % \u00b7 hard maar ontspannen (3k- tot mijl-effort), krachtige armen, rechtop \u00b7 laatste 2 reps iets sneller\n   \u25aa Terugjoggen \u00b7 1\u203230\u2033 \u2014 Rustig jog of wandel naar beneden, volledig herstel\nStap 3: Uitlopen \u00b7 3,5 kilometer \u2014 Rustig \u00b7 HR 128\u2013145\n\nTerugschakelen: achilles/kuit voelbaar \u2192 vervangen door fiets-/stairmaster-variant op dezelfde HR\n\nGepland vanuit de Coach-app."
+    },
+    {
+      "id": 172049589,
+      "date": "2026-12-23",
+      "name": "Kracht B: excentrisch quads + kuit op trede",
+      "type": "WORKOUT",
+      "planned_tss": null,
+      "duration_hours": 0.5,
+      "duration_formatted": "30m",
+      "workout_summary": null,
+      "description": "- Kracht 30m\n\nKracht B: excentrisch quads + kuit op trede\n\nKracht \u00b7 K-ROUTINE-B \u00b7 sturing: RPE en techniek; zwaar maar zuiver.\n\nWaarom: Excentrische en isometrische kracht voor quadriceps, heup en kuit: minder spierschade op lange en snelle lopen en een sterkere achilles (kuitheffing op trede).\n\nDoel: RPE 6\u20137\n\nStappen:\nStap 1: Opwarming \u00b7 5\u2032 \u2014 Fiets rustig (HR 120\u2013140)\nStap 2: Step-down (traag) \u00b7 3 \u00d7 8/been \u2014 Trede 20\u201330 cm \u00b7 3\u20134\u2033 zakken \u00b7 rust 60\u2033 [Hyldahl 2017: repeated bout effect]\nStap 3: Spaanse squat isometrisch \u00b7 3 \u00d7 45\u2033 \u2014 Rust 60\u2033\nStap 4: Single-leg RDL \u00b7 3 \u00d7 8/been \u2014 Rust 60\u2033\nStap 5: Copenhagen plank \u00b7 3 \u00d7 20\u2033/zijde \u2014 Adductoren en romp\nStap 6: Staande kuitheffing op trede, gestrekt been \u00b7 3 \u00d7 8\u201310 \u2014 Met gewicht \u00b7 3\u2033 zakken tot onder de trede \u00b7 rust 90\u2033\n\nTerugschakelen: Spierpijn > 48 u \u2192 minder excentrisch volume; kniepijn \u2192 stop; ochtendstijfheid achilles \u2191 \u2192 kuitheffing lichter.\n\nGepland vanuit de Coach-app."
     },
     {
       "id": 172037383,
@@ -757,17 +768,6 @@
       "duration_formatted": "1h7m42s",
       "workout_summary": null,
       "description": "- Rustig 8km 74-83% LTHR\n\nRustige duurloop 8 kilometer\n\nRoche \u00b7 Long-Term Base Building Plan \u00b7 L-RUSTIG \u00b7 sturing: Hartslag (rustig is rustig); tempo is gevolg, geen doel.\n\nWaarom: Aerobe basis, en de benen fris houden na de FTP-test.\n\nDoel: HR 128\u2013145\n\nStappen:\nStap 1: Rustig \u00b7 8 kilometer \u2014 4:15\u20134:45/km \u00b7 HR 128\u2013145 \u00b7 praattempo\n\nLactaat: < LT1\n\nTerugschakelen: HR-drift > 5 % of HR boven 145 bij normaal tempo \u2192 korter/trager\n\nGepland vanuit de Coach-app."
-    },
-    {
-      "id": 172049589,
-      "date": "2026-12-25",
-      "name": "Kracht B: excentrisch quads + kuit op trede",
-      "type": "WORKOUT",
-      "planned_tss": null,
-      "duration_hours": 0.5,
-      "duration_formatted": "30m",
-      "workout_summary": null,
-      "description": "- Kracht 30m\n\nKracht B: excentrisch quads + kuit op trede\n\nKracht \u00b7 K-ROUTINE-B \u00b7 sturing: RPE en techniek; zwaar maar zuiver.\n\nWaarom: Excentrische en isometrische kracht voor quadriceps, heup en kuit: minder spierschade op lange en snelle lopen en een sterkere achilles (kuitheffing op trede).\n\nDoel: RPE 6\u20137\n\nStappen:\nStap 1: Opwarming \u00b7 5\u2032 \u2014 Fiets rustig (HR 120\u2013140)\nStap 2: Step-down (traag) \u00b7 3 \u00d7 8/been \u2014 Trede 20\u201330 cm \u00b7 3\u20134\u2033 zakken \u00b7 rust 60\u2033 [Hyldahl 2017: repeated bout effect]\nStap 3: Spaanse squat isometrisch \u00b7 3 \u00d7 45\u2033 \u2014 Rust 60\u2033\nStap 4: Single-leg RDL \u00b7 3 \u00d7 8/been \u2014 Rust 60\u2033\nStap 5: Copenhagen plank \u00b7 3 \u00d7 20\u2033/zijde \u2014 Adductoren en romp\nStap 6: Staande kuitheffing op trede, gestrekt been \u00b7 3 \u00d7 8\u201310 \u2014 Met gewicht \u00b7 3\u2033 zakken tot onder de trede \u00b7 rust 90\u2033\n\nTerugschakelen: Spierpijn > 48 u \u2192 minder excentrisch volume; kniepijn \u2192 stop; ochtendstijfheid achilles \u2191 \u2192 kuitheffing lichter.\n\nGepland vanuit de Coach-app."
     },
     {
       "id": 172049591,
@@ -827,8 +827,8 @@
     "total_training_formatted": "4h8m",
     "total_tss": 219,
     "activities_count": 5,
-    "avg_hrv": 56.2,
-    "avg_resting_hr": 46.4
+    "avg_hrv": 57.4,
+    "avg_resting_hr": 46.0
   },
   "race_calendar": {
     "next_race": null,
