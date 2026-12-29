@@ -1,0 +1,879 @@
+{
+  "READ_THIS_FIRST": {
+    "instruction_for_ai": "DO NOT calculate totals from individual activities. Use the pre-calculated values in 'summary', 'weekly_summary', and 'derived_metrics' sections below. These are already computed accurately from the API data.",
+    "display_formatting": "For durations and sleep, always display the '_formatted' fields (e.g., sleep_formatted, duration_formatted, total_training_formatted) instead of converting decimal '_hours' values. The formatted fields are pre-calculated from raw seconds and avoid rounding errors.",
+    "data_period": "Last 7 days (including today)",
+    "extended_data_note": "ACWR and baselines calculated from 28 days of data",
+    "capability_metrics_note": "The 'capability' block in derived_metrics contains durability trend (aggregate decoupling 7d/28d), efficiency factor trend (aggregate EF 7d/28d), HRRc trend (heart rate recovery 7d/28d), and TID comparison (7d vs 28d distribution drift). These measure HOW the athlete expresses fitness, not just load. Use these for coaching context alongside traditional load metrics. Durability and EF trend direction matters more than absolute values. HRRc is display only \u2014 higher = better parasympathetic recovery.",
+    "readiness_decision_note": "The 'readiness_decision' block contains a pre-computed go/modify/skip recommendation with priority level (P0=safety, P1=overload, P2=fatigue, P3=green), individual signal statuses, phase-adjusted thresholds, and structured modification guidance. Use this as the baseline for pre-workout recommendations. Override with explanation in the coach note if the AI's contextual judgment disagrees.",
+    "zone_preference": "default (power preferred, HR fallback)",
+    "quick_stats": {
+      "total_training_hours": 4.27,
+      "total_training_formatted": "4h16m",
+      "total_activities": 5,
+      "total_tss": 219
+    }
+  },
+  "metadata": {
+    "athlete_id": "REDACTED",
+    "last_updated": "2026-12-28T16:20:55.879137",
+    "data_range_days": 7,
+    "extended_range_days": 28,
+    "version": "3.83"
+  },
+  "alerts": [
+    {
+      "metric": "tid_distribution",
+      "value": "Polarized",
+      "severity": "warning",
+      "threshold": "7d/28d classification mismatch",
+      "context": "TID shift: 7d Polarized vs 28d Pyramidal. Training distribution changing.",
+      "persistence_days": null,
+      "tier": 3
+    }
+  ],
+  "readiness_decision": {
+    "recommendation": "go",
+    "priority": 3,
+    "signals": {
+      "hrv": {
+        "status": "green",
+        "value": 72.0,
+        "baseline_7d": 62.4,
+        "delta_pct": 15.4
+      },
+      "rhr": {
+        "status": "green",
+        "value": 42,
+        "baseline_7d": 45.1,
+        "delta_bpm": -3.1
+      },
+      "sleep": {
+        "status": "green",
+        "hours": 10.08,
+        "quality": 1
+      },
+      "acwr": {
+        "status": "green",
+        "value": 0.91
+      },
+      "ri": {
+        "status": "green",
+        "value": 1.24
+      },
+      "tsb": {
+        "status": "green",
+        "value": 19.8
+      }
+    },
+    "signal_summary": {
+      "green": 6,
+      "amber": 0,
+      "red": 0,
+      "unavailable": 0
+    },
+    "phase_context": {
+      "phase": "Recovery",
+      "phase_week": 1,
+      "amber_threshold": 2,
+      "modifier_applied": "default"
+    },
+    "race_week_defers": false,
+    "modification": null,
+    "reason": "P3 green light. 6 green, 0 amber (threshold 2), 0 red.",
+    "alarm_refs": []
+  },
+  "history": {
+    "available": true,
+    "last_generated": "2026-12-14",
+    "age_days": 14,
+    "total_months": 21,
+    "history_confidence": "high"
+  },
+  "summary": {
+    "period_description": "Last 7 days of training (including today)",
+    "note": "Duration calculated from API moving_time field.",
+    "total_duration_decimal_hours": 4.27,
+    "total_activities": 5,
+    "by_activity_type": {
+      "Run": {
+        "duration_decimal_hours": 3.27,
+        "count": 4,
+        "tss": 185,
+        "distance_km": 41.9
+      },
+      "VirtualRide": {
+        "duration_decimal_hours": 1.0,
+        "count": 1,
+        "tss": 34,
+        "distance_km": 32.8
+      }
+    }
+  },
+  "current_status": {
+    "fitness": {
+      "ctl": 55.4,
+      "atl": 35.58,
+      "tsb": 19.82,
+      "ramp_rate": -3.81,
+      "fitness_source": "From Intervals.icu API (reflects completed workouts)"
+    },
+    "thresholds": {
+      "eftp": 251.3,
+      "w_prime": 20320,
+      "w_prime_kj": 20.3,
+      "p_max": 1132,
+      "vo2max": 68.0,
+      "sports": {
+        "cycling": {
+          "lthr": 171,
+          "max_hr": 191,
+          "threshold_pace": null,
+          "pace_units": null,
+          "ftp": 285,
+          "ftp_indoor": null
+        },
+        "run": {
+          "lthr": 174,
+          "max_hr": 192,
+          "threshold_pace": 4.7619047,
+          "pace_units": "MINS_KM",
+          "ftp": null,
+          "ftp_indoor": null
+        },
+        "swim": {
+          "lthr": 174,
+          "max_hr": 192,
+          "threshold_pace": 0.8333333,
+          "pace_units": "SECS_100M",
+          "ftp": null,
+          "ftp_indoor": null
+        }
+      }
+    },
+    "current_metrics": {
+      "weight_kg": 71.0,
+      "resting_hr": 42,
+      "hrv": 72.0,
+      "sleep_quality": 1,
+      "sleep_hours": 10.08,
+      "sleep_formatted": "10h4m"
+    }
+  },
+  "derived_metrics": {
+    "recovery_index": 1.24,
+    "hrv_baseline_7d": 62.4,
+    "rhr_baseline_7d": 45.1,
+    "hrv_baseline_28d": 64.1,
+    "rhr_baseline_28d": 44.5,
+    "latest_hrv": 72.0,
+    "latest_rhr": 42,
+    "acwr": 0.91,
+    "acwr_interpretation": "optimal",
+    "monotony": 0.98,
+    "monotony_interpretation": "normal (primary sport 0.93, total 0.98 inflated by multi-sport)",
+    "primary_sport": "run",
+    "primary_sport_monotony": 0.93,
+    "primary_sport_tss_7d": 185.0,
+    "effective_monotony": 0.93,
+    "multi_sport_detected": true,
+    "strain": 215.0,
+    "stress_tolerance": 2.2,
+    "load_recovery_ratio": 1.8,
+    "tss_7d_total": 219.0,
+    "tss_28d_total": 958.0,
+    "zone_distribution_7d": {
+      "z1_hours": 2.37,
+      "z2_hours": 1.28,
+      "z3_hours": 0.28,
+      "z4_plus_hours": 0.35,
+      "total_hours": 4.28,
+      "zone_basis": "mixed"
+    },
+    "grey_zone_percentage": 6.5,
+    "grey_zone_note": "Gray Zone % (Z3/tempo) - minimize in polarized training",
+    "quality_intensity_percentage": 8.2,
+    "quality_intensity_note": "Quality Intensity % (Z4+/threshold+) - target ~20% in polarized training",
+    "polarisation_index": 0.85,
+    "polarisation_note": "Easy time (Z1+Z2) / Total - target ~80% in polarized training",
+    "hard_days_this_week": 1,
+    "hard_days_note": "Power ladder: z3+ >= 30min, z4+ >= 10min, z5+ >= 5min, z6+ >= 2min, z7 >= 1min. HR fallback (when no power): z4+ >= 10min, z5+ >= 5min. Per Seiler 3-zone model + Foster. HR-based days flagged with intensity_basis: hr",
+    "seiler_tid_7d": {
+      "z1_seconds": 13133,
+      "z2_seconds": 994,
+      "z3_seconds": 1270,
+      "z1_pct": 85.3,
+      "z2_pct": 6.5,
+      "z3_pct": 8.2,
+      "polarization_index": 2.04,
+      "classification": "Polarized",
+      "zone_basis": "mixed"
+    },
+    "seiler_tid_7d_primary": {
+      "z1_seconds": 9535,
+      "z2_seconds": 988,
+      "z3_seconds": 1266,
+      "z1_pct": 80.9,
+      "z2_pct": 8.4,
+      "z3_pct": 10.7,
+      "polarization_index": 2.02,
+      "classification": "Polarized",
+      "zone_basis": "hr",
+      "sport": "run"
+    },
+    "seiler_tid_28d": {
+      "z1_seconds": 44478,
+      "z2_seconds": 7957,
+      "z3_seconds": 5629,
+      "z1_pct": 76.6,
+      "z2_pct": 13.7,
+      "z3_pct": 9.7,
+      "polarization_index": null,
+      "classification": "Pyramidal",
+      "zone_basis": "mixed"
+    },
+    "seiler_tid_28d_primary": {
+      "z1_seconds": 30876,
+      "z2_seconds": 7946,
+      "z3_seconds": 5625,
+      "z1_pct": 69.5,
+      "z2_pct": 17.9,
+      "z3_pct": 12.7,
+      "polarization_index": null,
+      "classification": "Pyramidal",
+      "zone_basis": "hr",
+      "sport": "run"
+    },
+    "capability": {
+      "durability": {
+        "mean_decoupling_7d": null,
+        "mean_decoupling_28d": null,
+        "high_drift_count_7d": 0,
+        "high_drift_count_28d": 0,
+        "qualifying_sessions_7d": 0,
+        "qualifying_sessions_28d": 0,
+        "trend": null,
+        "note": "Steady-state power sessions only (VI <= 1.05, VI > 0, >= 90min, power data). Negative decoupling = strong durability. Trend compares 7d vs 28d mean (+/-1% = stable)."
+      },
+      "efficiency_factor": {
+        "mean_ef_7d": null,
+        "mean_ef_28d": 1.23,
+        "qualifying_sessions_7d": 1,
+        "qualifying_sessions_28d": 2,
+        "trend": null,
+        "note": "Steady-state cycling sessions only (VI <= 1.05, VI > 0, >= 20min, power+HR data). Rising EF = improving aerobic efficiency. Compare like-for-like sessions only \u2014 EF varies with intensity. Trend compares 7d vs 28d mean (+/-0.03 = stable)."
+      },
+      "hrrc": {
+        "mean_hrrc_7d": 24.5,
+        "mean_hrrc_28d": null,
+        "qualifying_sessions_7d": 2,
+        "qualifying_sessions_28d": 2,
+        "trend": null,
+        "note": "HRRc = heart rate recovery (largest 60s HR drop in bpm after exceeding threshold HR for >1 min). Higher = better parasympathetic recovery. Null when threshold not reached, recording stopped before cooldown, or no HR data. Trend: 7d mean vs 28d mean, >10% = meaningful (min 1 session/7d, 3 sessions/28d). Display only \u2014 not wired into readiness_decision signals."
+      },
+      "tid_comparison": {
+        "classification_7d": "Polarized",
+        "classification_28d": "Pyramidal",
+        "pi_7d": 2.04,
+        "pi_28d": null,
+        "pi_delta": null,
+        "drift": "shifting",
+        "note": "Compares 7d vs 28d Seiler TID to detect distribution shifts. pi_delta positive = more polarized acutely."
+      }
+    },
+    "consistency_index": 0.14,
+    "consistency_details": {
+      "planned_days": 7,
+      "completed_days": 1,
+      "matched_days": 1,
+      "planned_dates": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28"
+      ],
+      "completed_dates": [
+        "2026-12-24"
+      ]
+    },
+    "phase_detection": {
+      "phase": "Recovery",
+      "confidence": "medium",
+      "reason_codes": [
+        "DECLINING_LOAD_NO_HARD_DAYS"
+      ],
+      "basis": {
+        "stream_1": {
+          "ctl_slope": -3.62,
+          "acwr_trend": "falling",
+          "hard_day_pattern": 0.2,
+          "weeks_available": 4
+        },
+        "stream_2": {
+          "planned_tss_delta": 1.4,
+          "hard_sessions_planned": 3,
+          "race_proximity": null,
+          "next_week_load": null,
+          "plan_coverage_current_week": 2.4,
+          "plan_coverage_next_week": 0.0
+        },
+        "data_quality": "good",
+        "stream_agreement": null
+      },
+      "previous_phase": "Recovery",
+      "phase_duration_weeks": 1,
+      "dossier_declared": null,
+      "dossier_agreement": null
+    },
+    "phase_detected": "Recovery",
+    "phase_triggers": [
+      "DECLINING_LOAD_NO_HARD_DAYS"
+    ],
+    "seasonal_context": "Off-season / Transition",
+    "benchmark_indoor": {
+      "current_ftp": null,
+      "ftp_8_weeks_ago": null,
+      "benchmark_index": null,
+      "benchmark_percentage": null,
+      "seasonal_expected": null
+    },
+    "benchmark_outdoor": {
+      "current_ftp": 285,
+      "ftp_8_weeks_ago": null,
+      "benchmark_index": null,
+      "benchmark_percentage": null,
+      "seasonal_expected": null
+    },
+    "eftp": 251.3,
+    "w_prime": 20320,
+    "w_prime_kj": 20.3,
+    "p_max": 1132,
+    "power_model_source": "wellness.sportInfo",
+    "vo2max": 68.0,
+    "calculation_timestamp": "2026-12-28T16:20:55.678633",
+    "data_quality": {
+      "hrv_data_points": 7,
+      "rhr_data_points": 7,
+      "activities_7d": 5,
+      "activities_28d": 20,
+      "planned_workouts_7d": 12,
+      "ftp_history_days": {
+        "indoor": 0,
+        "outdoor": 289
+      }
+    }
+  },
+  "recent_activities": [
+    {
+      "id": "i228860255",
+      "date": "2026-12-28T12:25:34",
+      "type": "Run",
+      "name": "Training Session",
+      "duration_hours": 0.71,
+      "distance_km": 9.02,
+      "tss": 39,
+      "intensity_factor": 73.54128,
+      "avg_power": null,
+      "normalized_power": null,
+      "avg_hr": 139,
+      "max_hr": 154,
+      "avg_cadence": 85.79464,
+      "avg_speed": 12.6,
+      "max_speed": 13.8,
+      "avg_pace": null,
+      "avg_temp": 10.409713,
+      "weather": null,
+      "humidity": null,
+      "wind_speed": 5.296864,
+      "work_kj": null,
+      "calories": 635,
+      "carbs_used": null,
+      "carbs_ingested": null,
+      "variability_index": null,
+      "decoupling": null,
+      "efficiency_factor": null,
+      "hrrc": null,
+      "elevation_m": 40.18434,
+      "feel": 3,
+      "rpe": 3,
+      "zone_distribution": {
+        "hr_zones": {
+          "z1_time": 2279,
+          "z2_time": 297,
+          "z3_time": 0,
+          "z4_time": 0,
+          "z5_time": 0,
+          "z6_time": 0,
+          "z7_time": 0
+        }
+      },
+      "has_intervals": true
+    },
+    {
+      "id": "i227930981",
+      "date": "2026-12-26T09:22:10",
+      "type": "Run",
+      "name": "Training Session",
+      "duration_hours": 1.13,
+      "distance_km": 15.84,
+      "tss": 75,
+      "intensity_factor": 81.22955,
+      "avg_power": null,
+      "normalized_power": null,
+      "avg_hr": 153,
+      "max_hr": 174,
+      "avg_cadence": 89.02738,
+      "avg_speed": 14.0,
+      "max_speed": 17.0,
+      "avg_pace": null,
+      "avg_temp": 10.14666,
+      "weather": null,
+      "humidity": null,
+      "wind_speed": 4.991124,
+      "work_kj": null,
+      "calories": 1128,
+      "carbs_used": null,
+      "carbs_ingested": null,
+      "variability_index": null,
+      "decoupling": null,
+      "efficiency_factor": null,
+      "hrrc": 17,
+      "elevation_m": 47.675102,
+      "feel": null,
+      "rpe": null,
+      "zone_distribution": {
+        "hr_zones": {
+          "z1_time": 1632,
+          "z2_time": 593,
+          "z3_time": 731,
+          "z4_time": 1093,
+          "z5_time": 16,
+          "z6_time": 0,
+          "z7_time": 0
+        }
+      },
+      "has_intervals": true
+    },
+    {
+      "id": "i227316015",
+      "date": "2026-12-24T13:58:13",
+      "type": "VirtualRide",
+      "name": "Indoorcycling",
+      "duration_hours": 1.0,
+      "distance_km": 32.78,
+      "tss": 34,
+      "intensity_factor": 57.894737,
+      "avg_power": 165,
+      "normalized_power": 165,
+      "avg_hr": 134,
+      "max_hr": 147,
+      "avg_cadence": 86.1608,
+      "avg_speed": 32.7,
+      "max_speed": 38.8,
+      "avg_pace": null,
+      "avg_temp": null,
+      "weather": null,
+      "humidity": null,
+      "wind_speed": null,
+      "work_kj": 594.7,
+      "calories": 684,
+      "carbs_used": 149,
+      "carbs_ingested": null,
+      "variability_index": 1.0,
+      "decoupling": -2.0310218,
+      "efficiency_factor": 1.2313433,
+      "hrrc": null,
+      "elevation_m": null,
+      "feel": null,
+      "rpe": null,
+      "zone_distribution": {
+        "hr_zones": {
+          "z1_time": 2879,
+          "z2_time": 729,
+          "z3_time": 0,
+          "z4_time": 0,
+          "z5_time": 0,
+          "z6_time": 0,
+          "z7_time": 0
+        },
+        "power_zones": {
+          "z1_time": 393,
+          "z2_time": 3205,
+          "z3_time": 6,
+          "z4_time": 3,
+          "z5_time": 1,
+          "z6_time": 0,
+          "z7_time": 0
+        }
+      },
+      "has_intervals": false
+    },
+    {
+      "id": "i227248221",
+      "date": "2026-12-24T11:42:54",
+      "type": "Run",
+      "name": "Training Session",
+      "duration_hours": 0.73,
+      "distance_km": 8.04,
+      "tss": 31,
+      "intensity_factor": 64.602806,
+      "avg_power": null,
+      "normalized_power": null,
+      "avg_hr": 136,
+      "max_hr": 185,
+      "avg_cadence": 84.44909,
+      "avg_speed": 10.9,
+      "max_speed": 23.9,
+      "avg_pace": null,
+      "avg_temp": 11.740347,
+      "weather": null,
+      "humidity": null,
+      "wind_speed": 6.3,
+      "work_kj": null,
+      "calories": 625,
+      "carbs_used": null,
+      "carbs_ingested": null,
+      "variability_index": null,
+      "decoupling": null,
+      "efficiency_factor": null,
+      "hrrc": 32,
+      "elevation_m": 63.67782,
+      "feel": null,
+      "rpe": null,
+      "zone_distribution": {
+        "hr_zones": {
+          "z1_time": 1829,
+          "z2_time": 379,
+          "z3_time": 257,
+          "z4_time": 81,
+          "z5_time": 31,
+          "z6_time": 25,
+          "z7_time": 20
+        }
+      },
+      "has_intervals": true
+    },
+    {
+      "id": "i226500426",
+      "date": "2026-12-22T18:31:40",
+      "type": "Run",
+      "name": "Training Session",
+      "duration_hours": 0.7,
+      "distance_km": 9.06,
+      "tss": 40,
+      "intensity_factor": 75.48812,
+      "avg_power": null,
+      "normalized_power": null,
+      "avg_hr": 137,
+      "max_hr": 152,
+      "avg_cadence": 85.91323,
+      "avg_speed": 12.9,
+      "max_speed": 15.4,
+      "avg_pace": null,
+      "avg_temp": 8.211176,
+      "weather": null,
+      "humidity": null,
+      "wind_speed": 3.8675394,
+      "work_kj": null,
+      "calories": 624,
+      "carbs_used": null,
+      "carbs_ingested": null,
+      "variability_index": null,
+      "decoupling": null,
+      "efficiency_factor": null,
+      "hrrc": null,
+      "elevation_m": 62.148014,
+      "feel": 4,
+      "rpe": 4,
+      "zone_distribution": {
+        "hr_zones": {
+          "z1_time": 2384,
+          "z2_time": 142,
+          "z3_time": 0,
+          "z4_time": 0,
+          "z5_time": 0,
+          "z6_time": 0,
+          "z7_time": 0
+        }
+      },
+      "has_intervals": true
+    }
+  ],
+  "wellness_data": [
+    {
+      "date": "2026-12-22",
+      "weight_kg": null,
+      "resting_hr": 45,
+      "hrv_rmssd": 69.0,
+      "hrv_sdnn": null,
+      "sleep_hours": 7.83,
+      "sleep_formatted": "7h49m",
+      "sleep_quality": 2,
+      "sleep_score": 87.0,
+      "mental_energy": null,
+      "fatigue": null,
+      "soreness": null,
+      "avg_sleeping_hr": null,
+      "vo2max": 69.0
+    },
+    {
+      "date": "2026-12-23",
+      "weight_kg": null,
+      "resting_hr": 45,
+      "hrv_rmssd": 65.0,
+      "hrv_sdnn": null,
+      "sleep_hours": 8.72,
+      "sleep_formatted": "8h43m",
+      "sleep_quality": 2,
+      "sleep_score": 84.0,
+      "mental_energy": null,
+      "fatigue": null,
+      "soreness": null,
+      "avg_sleeping_hr": null,
+      "vo2max": null
+    },
+    {
+      "date": "2026-12-24",
+      "weight_kg": null,
+      "resting_hr": 43,
+      "hrv_rmssd": 68.0,
+      "hrv_sdnn": null,
+      "sleep_hours": 9.0,
+      "sleep_formatted": "9h",
+      "sleep_quality": 1,
+      "sleep_score": 90.0,
+      "mental_energy": null,
+      "fatigue": null,
+      "soreness": null,
+      "avg_sleeping_hr": null,
+      "vo2max": 69.0
+    },
+    {
+      "date": "2026-12-25",
+      "weight_kg": null,
+      "resting_hr": 50,
+      "hrv_rmssd": 54.0,
+      "hrv_sdnn": null,
+      "sleep_hours": 6.68,
+      "sleep_formatted": "6h40m",
+      "sleep_quality": 4,
+      "sleep_score": 54.0,
+      "mental_energy": null,
+      "fatigue": null,
+      "soreness": null,
+      "avg_sleeping_hr": null,
+      "vo2max": null
+    },
+    {
+      "date": "2026-12-26",
+      "weight_kg": null,
+      "resting_hr": 45,
+      "hrv_rmssd": 71.0,
+      "hrv_sdnn": null,
+      "sleep_hours": 8.63,
+      "sleep_formatted": "8h37m",
+      "sleep_quality": 2,
+      "sleep_score": 88.0,
+      "mental_energy": null,
+      "fatigue": null,
+      "soreness": null,
+      "avg_sleeping_hr": null,
+      "vo2max": 69.0
+    },
+    {
+      "date": "2026-12-27",
+      "weight_kg": null,
+      "resting_hr": 46,
+      "hrv_rmssd": 38.0,
+      "hrv_sdnn": null,
+      "sleep_hours": 4.68,
+      "sleep_formatted": "4h41m",
+      "sleep_quality": 4,
+      "sleep_score": 30.0,
+      "mental_energy": null,
+      "fatigue": null,
+      "soreness": null,
+      "avg_sleeping_hr": null,
+      "vo2max": null
+    },
+    {
+      "date": "2026-12-28",
+      "weight_kg": null,
+      "resting_hr": 42,
+      "hrv_rmssd": 72.0,
+      "hrv_sdnn": null,
+      "sleep_hours": 10.08,
+      "sleep_formatted": "10h4m",
+      "sleep_quality": 1,
+      "sleep_score": 98.0,
+      "mental_energy": null,
+      "fatigue": null,
+      "soreness": null,
+      "avg_sleeping_hr": null,
+      "vo2max": 68.0
+    }
+  ],
+  "planned_workouts": [
+    {
+      "id": 174825011,
+      "date": "2026-12-28",
+      "name": "Herstelloop 8 km vlak",
+      "type": "WORKOUT",
+      "planned_tss": 20,
+      "duration_hours": 0.56,
+      "duration_formatted": "33m51s",
+      "workout_summary": null,
+      "description": "- Herstelloop 8km 70-77% LTHR\n\nHerstelloop 8 kilometer vlak\n\nRoche \u00b7 Long-Term Base Building Plan \u00b7 coachaanpassing \u00b7 L-HERSTEL \u00b7 sturing: Hartslag (rustig is rustig); tempo is gevolg, geen doel.\n\nWaarom: Herstel na de grote fietsdag: loop i.p.v. rust voor extra volume met weinig belasting.\n\nDoel: > 4:40/km \u00b7 HR < 135\n\nStappen:\nStap 1: Herstelloop \u00b7 8 kilometer \u2014 Vlak \u00b7 trager dan 4:40/km \u00b7 HR onder 135 \u00b7 geen strides\n\nLactaat: basaal\n\nTerugschakelen: HR boven 128 bij dit tempo = vermoeid \u2192 wandelen/fiets\n\nGepland vanuit de Coach-app."
+    },
+    {
+      "id": 174825012,
+      "date": "2026-12-28",
+      "name": "Kracht A: zwaar + soleus + pogo",
+      "type": "WORKOUT",
+      "planned_tss": null,
+      "duration_hours": 0.75,
+      "duration_formatted": "45m",
+      "workout_summary": null,
+      "description": "- Kracht 45m\n\nKracht A: zwaar + soleus + pogo\n\nKracht \u00b7 K-ROUTINE-A \u00b7 sturing: RPE en techniek; zwaar maar zuiver.\n\nWaarom: Zware kracht maakt pees en spier stijver en sterker: betere loopeconomie en een robuustere achilles. De zware zittende soleus raise belast de achilles gericht; pogo jumps trainen de veerfunctie.\n\nDoel: RPE 7\u20138 \u00b7 zwaar maar zuiver\n\nStappen:\nStap 1: Opwarming \u00b7 8\u2032 \u2014 Fiets rustig (HR 120\u2013140) + mobiliteit heup/enkel + 2 opwarmsets van de eerste oefening\nStap 2: Back squat of trap bar deadlift \u00b7 4 \u00d7 4\u20136 \u2014 RPE 7\u20138 \u00b7 concentrisch zo explosief mogelijk \u00b7 rust 2\u20133\u2032 [R\u00f8nnestad & Mujika 2014; Blagrove 2018]\nStap 3: Bulgarian split squat \u00b7 3 \u00d7 6/been \u2014 3\u2033 zakken, explosief op \u00b7 rust 90\u2033 [Blagrove 2018]\nStap 4: Roemeense deadlift \u00b7 3 \u00d7 6 \u2014 RPE 7\u20138 \u00b7 rust 2\u2032\nStap 5: Nordic hamstring curl \u00b7 3 \u00d7 4 \u2014 Traag zakken \u00b7 rust 2\u2032 [van Dyk 2019]\nStap 6: Zittende soleus raise (zwaar) \u00b7 4 \u00d7 6\u20138 \u2014 3\u2033 op / 3\u2033 neer \u00b7 Smith of machine \u00b7 rust 2\u2032 [Beyer 2015; Bohm 2015]\nStap 7: Pogo jumps \u00b7 3 \u00d7 20 \u2014 Licht en snel, stijve enkel, kort grondcontact \u00b7 volledige rust [Spurrs 2003]\n\nTerugschakelen: Ochtendstijfheid achilles \u2191 de dag na kracht \u2192 pogo's eruit, soleus lichter (RPE 6). Spierpijn > 48 u \u2192 1 set minder.\n\nGepland vanuit de Coach-app."
+    },
+    {
+      "id": 174825013,
+      "date": "2026-12-29",
+      "name": "Rustige duurloop 14 km + 5\u00d720\u2033 heuvel",
+      "type": "WORKOUT",
+      "planned_tss": 43,
+      "duration_hours": 1.12,
+      "duration_formatted": "1h7m10s",
+      "workout_summary": "55m1s @136bpm | 5\u00d720s / 1m15s rec | 4m14s @136bpm",
+      "description": "- Rustig 13km 74-83% LTHR\n\nHeuvelstrides 5x\n- Heuvelop 20s\n- Terugjoggen 1m15s\n\n- Uitlopen 1km 74-83% LTHR\n\nRustige duurloop 14 kilometer + 5\u00d720\u2033 heuvel\n\nRoche \u00b7 Long-Term Base Building Plan \u00b7 L-RUSTIG \u00b7 sturing: Hartslag (rustig is rustig); tempo is gevolg, geen doel.\n\nWaarom: Aerobe basis met korte heuvelstrides: snelheid en peesstijfheid onderhouden zonder vermoeidheid.\n\nDoel: HR 128\u2013145 \u00b7 strides soepel\n\nStappen:\nStap 1: Rustig \u00b7 13 kilometer \u2014 4:15\u20134:45/km \u00b7 HR 128\u2013145 \u00b7 praattempo\nStap 2: 5\u00d7 Heuvelstrides:\n   \u25aa Heuvelop \u00b7 20\u2033 \u2014 Helling 6\u20138 % \u00b7 snel maar ontspannen (\u2248 mijl-effort), hoge cadans, rechtop \u00b7 geen sprint\n   \u25aa Terugjoggen \u00b7 1\u203215\u2033 \u2014 Rustig terug naar beneden, volledig herstel\nStap 3: Uitlopen \u00b7 1 kilometer \u2014 Rustig \u00b7 HR 128\u2013145\n\nLactaat: < LT1\n\nTerugschakelen: HR-drift > 5 % of HR boven 145 bij normaal tempo \u2192 korter/trager\n\nGepland vanuit de Coach-app."
+    },
+    {
+      "id": 174825014,
+      "date": "2026-12-30",
+      "name": "Loopband-drempel 5\u00d75\u2032 op 6\u20138 % helling (+ uitlopen buiten, 14 km)",
+      "type": "WORKOUT",
+      "planned_tss": 62,
+      "duration_hours": 1.2,
+      "duration_formatted": "1h11m56s",
+      "workout_summary": "15m @136bpm | 5\u00d75m @165bpm / 2m rec | 5m @136bpm | 16m56s @136bpm",
+      "description": "- Opwarming 15m 74-83% LTHR\n\nDrempelblok 5x\n- Loopband helling 5m 92-98% LTHR\n- Herstel 2m\n\n- Uitlopen loopband 5m 74-83% LTHR\n- Uitlopen buiten 4km 74-83% LTHR\n\nLoopband-drempel 5\u00d75\u2032 op 6\u20138 % helling (+ uitlopen buiten, 14 kilometer)\n\nRoche \u00b7 Long-Term Base Building Plan \u00b7 R-BASE-UTM-5MIN \u00b7 sturing: Effort (Roche/SWAP)\n\nWaarom: Drempelwerk in de basis: de aerobe motor opladen. De helling geeft drempel-effort met minder impact en snelheid, dus minder risico.\n\nDoel: comfortabel hard \u00b7 HR 160\u2013170 \u00b7 lactaat ~2,5\u20133,5 (controle)\n\nStappen:\nStap 1: Opwarming \u00b7 15\u2032 \u2014 Loopband 1 % \u00b7 rustig \u00b7 HR 128\u2013145\nStap 2: 5\u00d7 Drempelblok:\n   \u25aa Loopband helling \u00b7 5\u2032 \u2014 Helling 6\u20138 % \u00b7 snelheid zo dat het voelt als 1-uur-effort (comfortabel hard) \u00b7 HR 160\u2013170 \u00b7 lactaat ter controle ~2,5\u20133,5\n   \u25aa Herstel \u00b7 2\u2032 \u2014 Helling terug naar 1 % \u00b7 rustig joggen of wandelen\nStap 3: Uitlopen loopband \u00b7 5\u2032 \u2014 Loopband 1 % \u00b7 rustig\nStap 4: Uitlopen buiten \u00b7 4 kilometer \u2014 Rustig \u00b7 4:15\u20134:45/km \u00b7 HR 128\u2013145 \u00b7 tot ~14 kilometer totaal\n\nLactaat: controle, geen stuur (Roche stuurt op effort): ~2,5\u20133,5 mmol einde blok\n\nTerugschakelen: voelt het 'hard' binnen de eerste 3 reps of HR > 172 \u2192 1-hour effort zakken naar halve-effort, laatste reps schrappen\n\nGepland vanuit de Coach-app."
+    },
+    {
+      "id": 174825015,
+      "date": "2026-12-30",
+      "name": "Fiets rustig 60\u2032",
+      "type": "WORKOUT",
+      "planned_tss": 32,
+      "duration_hours": 1.0,
+      "duration_formatted": "1h",
+      "workout_summary": null,
+      "description": "- Opwarming 10m 130-170w\n- Rustig 45m 150-185w\n- Uitrijden 5m 100-150w\n\nFiets rustig 60\u2032\n\nRoche \u00b7 Long-Term Base Building Plan \u00b7 X-FIETS-RUSTIG \u00b7 sturing: Vermogen of hartslag (fiets); hartslag en RPE (crosstrainer/stairmaster).\n\nWaarom: Extra aeroob volume zonder loopbelasting.\n\nDoel: B-RUST \u00b7 HR 120\u2013140\n\nStappen:\nStap 1: Opwarming \u00b7 10\u2032 \u2014 Oplopend \u00b7 cadans 85\u201395\nStap 2: Rustig \u00b7 45\u2032 \u2014 150\u2013185 W \u00b7 HR 120\u2013140 \u00b7 cadans 85\u201395\nStap 3: Uitrijden \u00b7 5\u2032 \u2014 HR onder 120\n\nLactaat: < LT1\n\nTerugschakelen: HR +10 bij gelijk vermogen \u2192 korter\n\nGepland vanuit de Coach-app."
+    },
+    {
+      "id": 174825016,
+      "date": "2026-12-31",
+      "name": "Fiets Z2 90\u2013120\u2032",
+      "type": "WORKOUT",
+      "planned_tss": 59,
+      "duration_hours": 1.75,
+      "duration_formatted": "1h45m",
+      "workout_summary": null,
+      "description": "- Opwarming 10m 130-170w\n- Rustig 90m 150-185w\n- Uitrijden 5m 100-150w\n\nFiets Z2 90\u2013120\u2032\n\nRoche \u00b7 Long-Term Base Building Plan \u00b7 X-FIETS-RUSTIG \u00b7 sturing: Vermogen of hartslag (fiets); hartslag en RPE (crosstrainer/stairmaster).\n\nWaarom: LTB-donderdag als x-train (geen combinatie in een drempelweek): aerobe basis zonder impact.\n\nDoel: B-RUST \u00b7 HR 120\u2013140\n\nStappen:\nStap 1: Opwarming \u00b7 10\u2032 \u2014 Oplopend \u00b7 cadans 85\u201395\nStap 2: Rustig \u00b7 90\u2032 \u2014 150\u2013185 W \u00b7 HR 120\u2013140 \u00b7 cadans 85\u201395\nStap 3: Uitrijden \u00b7 5\u2032 \u2014 HR onder 120\n\nLactaat: < LT1\n\nTerugschakelen: HR +10 bij gelijk vermogen \u2192 korter\n\nGepland vanuit de Coach-app."
+    },
+    {
+      "id": 174825018,
+      "date": "2027-01-01",
+      "name": "Rustige duurloop 10 km (na oudejaar)",
+      "type": "WORKOUT",
+      "planned_tss": 31,
+      "duration_hours": 0.71,
+      "duration_formatted": "42m19s",
+      "workout_summary": null,
+      "description": "- Rustig 10km 74-83% LTHR\n\nRustige duurloop 10 kilometer (na oudejaar)\n\nRoche \u00b7 Long-Term Base Building Plan \u00b7 L-RUSTIG \u00b7 sturing: Hartslag (rustig is rustig); tempo is gevolg, geen doel.\n\nWaarom: Rustig, dag na het feest: enkel bewegen. Kracht B alleen bij een goede nacht.\n\nDoel: HR < 140\n\nStappen:\nStap 1: Rustig \u00b7 10 kilometer \u2014 4:15\u20134:45/km \u00b7 HR 128\u2013145 \u00b7 praattempo\n\nLactaat: < LT1\n\nTerugschakelen: HR-drift > 5 % of HR boven 145 bij normaal tempo \u2192 korter/trager\n\nGepland vanuit de Coach-app."
+    },
+    {
+      "id": 174825019,
+      "date": "2027-01-01",
+      "name": "Kracht B: excentrisch quads + kuit op trede",
+      "type": "WORKOUT",
+      "planned_tss": null,
+      "duration_hours": 0.5,
+      "duration_formatted": "30m",
+      "workout_summary": null,
+      "description": "- Kracht 30m\n\nKracht B: excentrisch quads + kuit op trede\n\nKracht \u00b7 K-ROUTINE-B \u00b7 sturing: RPE en techniek; zwaar maar zuiver.\n\nWaarom: Excentrische en isometrische kracht voor quadriceps, heup en kuit: minder spierschade op lange en snelle lopen en een sterkere achilles (kuitheffing op trede).\n\nDoel: RPE 6\u20137\n\nStappen:\nStap 1: Opwarming \u00b7 5\u2032 \u2014 Fiets rustig (HR 120\u2013140)\nStap 2: Step-down (traag) \u00b7 3 \u00d7 8/been \u2014 Trede 20\u201330 cm \u00b7 3\u20134\u2033 zakken \u00b7 rust 60\u2033 [Hyldahl 2017: repeated bout effect]\nStap 3: Spaanse squat isometrisch \u00b7 3 \u00d7 45\u2033 \u2014 Rust 60\u2033\nStap 4: Single-leg RDL \u00b7 3 \u00d7 8/been \u2014 Rust 60\u2033\nStap 5: Copenhagen plank \u00b7 3 \u00d7 20\u2033/zijde \u2014 Adductoren en romp\nStap 6: Staande kuitheffing op trede, gestrekt been \u00b7 3 \u00d7 8\u201310 \u2014 Met gewicht \u00b7 3\u2033 zakken tot onder de trede \u00b7 rust 90\u2033\n\nTerugschakelen: Spierpijn > 48 u \u2192 minder excentrisch volume; kniepijn \u2192 stop; ochtendstijfheid achilles \u2191 \u2192 kuitheffing lichter.\n\nNotitie: Enkel bij een goede nacht; anders schrappen.\n\nGepland vanuit de Coach-app."
+    },
+    {
+      "id": 174825021,
+      "date": "2027-01-02",
+      "name": "Easy/mod duurloop 20 km glooiend",
+      "type": "WORKOUT",
+      "planned_tss": 65,
+      "duration_hours": 1.41,
+      "duration_formatted": "1h24m39s",
+      "workout_summary": null,
+      "description": "- Inlopen 2km 74-83% LTHR\n- Easy/mod 18km 75-85% LTHR\n\nEasy/mod duurloop 20 kilometer glooiend\n\nRoche \u00b7 Long-Term Base Building Plan \u00b7 L-LANG-RUSTIG \u00b7 sturing: Hartslag (rustig is rustig); tempo is gevolg, geen doel.\n\nWaarom: Aerobe duur aan de bovenkant van rustig: langer en vlotter zonder workout te worden.\n\nDoel: HR 130\u2013148\n\nStappen:\nStap 1: Inlopen \u00b7 2 kilometer \u2014 Rustig \u00b7 HR 128\u2013145\nStap 2: Easy/mod \u00b7 18 kilometer \u2014 Glooiend parcours \u00b7 4:10\u20134:40/km \u00b7 HR 130\u2013148\n\nLactaat: < LT1\n\nTerugschakelen: decoupling > 5 % \u2192 volgende week niet verlengen\n\nGepland vanuit de Coach-app."
+    },
+    {
+      "id": 174825023,
+      "date": "2027-01-03",
+      "name": "Rustige loop 12 km + 4\u00d720\u2033 heuvel",
+      "type": "WORKOUT",
+      "planned_tss": 37,
+      "duration_hours": 0.95,
+      "duration_formatted": "57m7s",
+      "workout_summary": "46m33s @136bpm | 4\u00d720s / 1m15s rec | 4m14s @136bpm",
+      "description": "- Rustig 11km 74-83% LTHR\n\nHeuvelstrides 4x\n- Heuvelop 20s\n- Terugjoggen 1m15s\n\n- Uitlopen 1km 74-83% LTHR\n\nRustige loop 12 kilometer + 4\u00d720\u2033 heuvel\n\nRoche \u00b7 Long-Term Base Building Plan \u00b7 L-RUSTIG \u00b7 sturing: Hartslag (rustig is rustig); tempo is gevolg, geen doel.\n\nWaarom: Korte loop met heuvelstrides v\u00f3\u00f3r de grote fietsdag.\n\nDoel: HR 128\u2013145\n\nStappen:\nStap 1: Rustig \u00b7 11 kilometer \u2014 4:15\u20134:45/km \u00b7 HR 128\u2013145 \u00b7 praattempo\nStap 2: 4\u00d7 Heuvelstrides:\n   \u25aa Heuvelop \u00b7 20\u2033 \u2014 Helling 6\u20138 % \u00b7 snel maar ontspannen (\u2248 mijl-effort), hoge cadans, rechtop \u00b7 geen sprint\n   \u25aa Terugjoggen \u00b7 1\u203215\u2033 \u2014 Rustig terug naar beneden, volledig herstel\nStap 3: Uitlopen \u00b7 1 kilometer \u2014 Rustig \u00b7 HR 128\u2013145\n\nLactaat: < LT1\n\nTerugschakelen: HR-drift > 5 % of HR boven 145 bij normaal tempo \u2192 korter/trager\n\nGepland vanuit de Coach-app."
+    },
+    {
+      "id": 174825024,
+      "date": "2027-01-03",
+      "name": "Grote fietsdag 3\u20134 u Z2",
+      "type": "WORKOUT",
+      "planned_tss": 119,
+      "duration_hours": 3.5,
+      "duration_formatted": "3h30m",
+      "workout_summary": null,
+      "description": "- Opwarming 10m 130-170w\n- Rustig 195m 150-185w\n- Uitrijden 5m 100-150w\n\nGrote fietsdag 3\u20134 u Z2\n\nRoche \u00b7 Long-Term Base Building Plan \u00b7 X-FIETS-RUSTIG \u00b7 sturing: Vermogen of hartslag (fiets); hartslag en RPE (crosstrainer/stairmaster).\n\nWaarom: Grote aerobe dag in de vakantie: veel volume voor de motor zonder loopimpact. Oefen fueling.\n\nDoel: B-RUST \u00b7 HR 120\u2013140 \u00b7 60\u201390 g KH/u\n\nStappen:\nStap 1: Opwarming \u00b7 10\u2032 \u2014 Oplopend \u00b7 cadans 85\u201395\nStap 2: Rustig \u00b7 195\u2032 \u2014 150\u2013185 W \u00b7 HR 120\u2013140 \u00b7 60\u201390 g KH/u (wattage herrekend na FTP-test)\nStap 3: Uitrijden \u00b7 5\u2032 \u2014 HR onder 120\n\nLactaat: < LT1\n\nTerugschakelen: HR +10 bij gelijk vermogen \u2192 korter\n\nGepland vanuit de Coach-app."
+    },
+    {
+      "id": 174825026,
+      "date": "2027-01-03",
+      "name": "Peesprikkel kort: iso + hops (10\u2032)",
+      "type": "WORKOUT",
+      "planned_tss": null,
+      "duration_hours": 0.17,
+      "duration_formatted": "10m",
+      "workout_summary": null,
+      "description": "- Peesprikkel 10m\n\nPeesprikkel kort: iso + hops (10\u2032)\n\nKracht \u00b7 K-PEES-KORT \u00b7 sturing: RPE en techniek; zwaar maar zuiver.\n\nWaarom: Derde peescontact van de week: korte isometrische en reactieve belasting houdt de achilles belastbaar zonder vermoeidheid.\n\nDoel: hold zwaar, hops licht en snel\n\nStappen:\nStap 1: Isometrische single-leg calf hold \u00b7 4 \u00d7 30\u201345\u2033/been \u2014 Op de bal van de voet, hiel net boven de grond \u00b7 zwaar genoeg dat de laatste 10\u2033 pittig zijn \u00b7 rust 60\u2033\nStap 2: Single-leg hops ter plaatse \u00b7 3 \u00d7 15/been \u2014 Laag, snel, stijve enkel \u00b7 rust 60\u2033\n\nTerugschakelen: ochtendstijfheid achilles \u2191 de dag erna \u2192 hops eruit, hold korter (30\u2033)\n\nGepland vanuit de Coach-app."
+    }
+  ],
+  "workout_summary_stats": {
+    "attempted": 12,
+    "success": 3,
+    "patternA": 3,
+    "patternB": 0,
+    "bail_no_workout_doc": 0,
+    "bail_no_match": 9
+  },
+  "weekly_summary": {
+    "total_training_hours": 4.27,
+    "total_training_formatted": "4h16m",
+    "total_tss": 219,
+    "activities_count": 5,
+    "avg_hrv": 62.4,
+    "avg_resting_hr": 45.1
+  },
+  "race_calendar": {
+    "next_race": null,
+    "all_races": [],
+    "taper_alert": {
+      "active": false
+    },
+    "race_week": {
+      "active": false
+    }
+  }
+}
